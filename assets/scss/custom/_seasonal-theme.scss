@@ -1194,10 +1194,8 @@ body[class*="season-"]:not(.season-default) .eyeva-sale-promo__headline {
   }
 }
 
-body[class*="season-"]:not(.season-default) .eyeva-sale-promo__icon {
-  svg {
-    fill: var(--preview-brown-2) !important;
-  }
+body[class*="season-"]:not(.season-default) .eyeva-sale-promo__icon svg {
+  fill: var(--preview-brown-2) !important;
 }
 
 body[class*="season-"]:not(.season-default) .repairicon img {
@@ -1242,8 +1240,9 @@ body.season-black-friday-sale.season-preview-brown .info-panel.is-open .info-sub
   border-color: var(--blackfriday-gold) !important;
 }
 
-body.season-black-friday-sale.season-preview-brown .navUser-action:hover .icon svg {
-  fill: var(--blackfriday-gold);
+body.season-black-friday-sale.season-preview-brown .navUser-action:hover .icon svg,
+body.season-black-friday-sale.season-preview-brown .eyeva-sale-promo__icon svg {
+  fill: var(--blackfriday-gold) !important;
 }
 
 body.season-black-friday-sale.season-preview-brown .navUser-action._hasLabel:hover {
@@ -1255,6 +1254,11 @@ body.season-black-friday-sale.season-preview-brown .option.button.button--primar
   background-color: var(--blackfriday-gold) !important;
   border-color: var(--blackfriday-gold) !important;
   color: #1d1d1d !important;
+}
+
+body.season-black-friday-sale.season-preview-brown .navPages-action:hover,
+body.season-black-friday-sale.season-preview-brown .eyeva-sale-promo__headline strong {
+  color: var(--blackfriday-gold) !important;
 }
 
 body[class*="season-"] .quiz-zero-modal {

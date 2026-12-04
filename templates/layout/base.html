@@ -352,9 +352,8 @@
                     }
 
                     var cyberStart = new Date(blackFridayWeek.monday);
-                    var cyberEnd = new Date(blackFridayWeek.sunday);
                     cyberStart.setDate(cyberStart.getDate() + 7);
-                    cyberEnd.setDate(cyberEnd.getDate() + 7);
+                    var cyberEnd = new Date(cyberStart);
                     if (isBetweenInclusive(now, cyberStart, cyberEnd)) {
                         return 'cyber-monday-sale';
                     }
@@ -387,19 +386,14 @@
                         // Ignore storage errors and keep URL override behavior.
                     }
                 } else {
-                    var storedSeason = null;
-
+                    // No query parameter, so clear sessionStorage and use date-based season
                     try {
-                        storedSeason = window.sessionStorage.getItem(storageKey);
+                        window.sessionStorage.removeItem(storageKey);
                     } catch (error) {
-                        storedSeason = null;
+                        // Ignore storage errors.
                     }
 
-                    if (storedSeason) {
-                        season = String(storedSeason).toLowerCase();
-                    } else {
-                        season = resolveSeasonFromDate(new Date());
-                    }
+                    season = resolveSeasonFromDate(new Date());
                 }
 
                 var valid = {

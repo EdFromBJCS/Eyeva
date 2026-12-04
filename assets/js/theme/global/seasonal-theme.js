@@ -262,12 +262,13 @@ function resolveSeasonFromQuery() {
         return normalized;
     }
 
+    // No query parameter, so clear sessionStorage and return null to use date-based season
     try {
-        const storedSeason = window.sessionStorage.getItem(SEASON_STORAGE_KEY);
-        return storedSeason ? storedSeason.toLowerCase() : null;
+        window.sessionStorage.removeItem(SEASON_STORAGE_KEY);
     } catch (error) {
-        return null;
     }
+
+    return null;
 }
 
 function applySeasonalLogo(season) {
