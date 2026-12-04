@@ -45,46 +45,4 @@
 </div>
 {{/if}}
 {{/if}}
-{{#if (getVar '_productPromoType') '===' 'black friday 20'}}
-{{#if init}}
-{{assignVar '_productPromoSupported' 1}}
-{{else}}
-<div class="eyeva-sale-promo__content">
-  <span class="eyeva-sale-promo__icon" aria-hidden="true">
-    <svg><use href="#icon-badge-percent"></use></svg>
-  </span>
-  <div class="eyeva-sale-promo__copy">
-    <div class="eyeva-sale-promo__headline">
-      <strong>20% OFF</strong>
-      <span>BLACK FRIDAY SALE!</span>
-    </div>
-    <span class="eyeva-sale-promo__description">Add to your cart to see the discount.</span>
-    {{#if (getVar '_saleCountdownDate')}}
-    <div class="eyeva-sale-promo__countdown _countdown" data-sale-countdown-date="{{getVar '_saleCountdownDate'}}"></div>
-    {{/if}}
-  </div>
-</div>
-{{/if}}
-{{/if}}
-{{#if (getVar '_productPromoType') '===' 'black friday 30'}}
-{{#if init}}
-{{assignVar '_productPromoSupported' 1}}
-{{else}}
-<div class="eyeva-sale-promo__content">
-  <span class="eyeva-sale-promo__icon" aria-hidden="true">
-    <svg><use href="#icon-badge-percent"></use></svg>
-  </span>
-  <div class="eyeva-sale-promo__copy">
-    <div class="eyeva-sale-promo__headline">
-      <strong>30% OFF</strong>
-      <span>BLACK FRIDAY SALE!</span>
-    </div>
-    <span class="eyeva-sale-promo__description">Add to your cart to see the discount.</span>
-    {{#if (getVar '_saleCountdownDate')}}
-    <div class="eyeva-sale-promo__countdown _countdown" data-sale-countdown-date="{{getVar '_saleCountdownDate'}}"></div>
-    {{/if}}
-  </div>
-</div>
-{{/if}}
-{{/if}}
 {{/if}}
