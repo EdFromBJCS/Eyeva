@@ -2176,7 +2176,10 @@ export default class ProductDetails extends CornerstoneProductDetails {
       Battery: { tooltip: batteryTooltip },
       Batteries: { tooltip: batteryTooltip },
       "New Batteries": { tooltip: batteryTooltip },
-      "Accidental Damage Warranty": { tooltip: "Warranty is covered by Durabook. Comes Standard with a 2 Year Accidental Damage Warranty." },
+      "Accidental Damage Warranty": {
+        tooltip:
+          "If you would like to learn more about warranty coverage and exclusions, visit <a href='https://www.durabook.com/us/accidental-damage-warranty/' target='_blank'>Durabook's warranty page</a> to learn more. ",
+      },
       Communications: { tooltip: "You need a Multi-carrier 4G LTE Mobile Broadband Card to use the SIM card slot on this computer." },
     };
 
