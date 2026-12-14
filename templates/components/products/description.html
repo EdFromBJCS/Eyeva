@@ -210,13 +210,24 @@
     var conditionCards = document.querySelectorAll(".product-condition");
     var conditionBadges = document.querySelectorAll(".product-condition-badge");
 
+    conditionCards.forEach(function (conditionCard) {
+      var conditionText = conditionValue ? conditionValue.textContent.trim() : conditionCard.textContent.trim();
+
+      if (conditionText === "Refurbished (Low Hour)") {
+        var conditionLink = document.createElement("a");
+        conditionLink.href = "/blog/why-lowhour-rugged-units-are-worth-the-extra-investment/";
+        conditionLink.target = "_blank";
+        conditionLink.rel = "noopener noreferrer";
+        conditionLink.textContent = conditionText;
+        conditionCard.textContent = "";
+        conditionCard.appendChild(conditionLink);
+      } else if (conditionValue) {
+        conditionCard.textContent = conditionText;
+      }
+    });
+
     if (conditionValue && conditionCards.length) {
       var conditionText = conditionValue.textContent.trim();
-
-      conditionCards.forEach(function (conditionCard) {
-        conditionCard.textContent = conditionText;
-      });
-
       if (conditionText === "Refurbished (Low Hour)" && conditionBadges.length) {
         var customBadge = document.querySelector("._eyeva-badges ._badge._custom");
 

@@ -30,6 +30,11 @@ __@tooltip Option Name:Value Name = value-level tooltip text
 - Example:
 	__@tooltip Storage:1TB SSD = Best choice for heavy creative work.
 
+Master option tooltips can be edited in `resolveOptionTooltips()` in [product-details.js](./assets/js/papathemes/eyeva/product-details.js).
+- The `tooltip` entry applies to the option heading; entries under `valueTooltips` apply to individual choices.
+- The Amount of Hours entries are examples; replace their text before using them.
+- Product-specific `__@tooltip` fields override the corresponding master entries.
+
 __@tooltip_heading Option Name:Value Name = value-level tooltip heading
 - Adds a heading above a value-level tooltip.
 - Example:
