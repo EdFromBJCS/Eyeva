@@ -1,3 +1,46 @@
+{{#partial "head"}}
+{{#if blog.post.url}}
+{{!-- Blog bylines use commas or " and " to separate individual authors. --}}
+<script type="application/ld+json" id="blog-post-schema" nonce="{{nonce}}">
+{
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": {{{strReplace (json blog.post.title) "<" "\u003c"}}}{{#if (getImageSrcset blog.post.thumbnail 1x="1280w")}},
+    "image": {{{strReplace (json (getImageSrcset blog.post.thumbnail 1x="1280w")) "<" "\u003c"}}}{{/if}}{{#if (trim blog.post.author)}},
+    "author": [
+        {{assignVar "blogSchemaAuthorWritten" 0}}
+        {{#each (split (strReplace blog.post.author " and " ",") ",")}}
+        {{#if (trim this)}}{{#if (getVar "blogSchemaAuthorWritten")}},{{/if}}
+        {
+            "@type": "Person",
+            "name": {{{strReplace (json (trim this)) "<" "\u003c"}}}
+        }{{assignVar "blogSchemaAuthorWritten" 1}}
+        {{/if}}
+        {{/each}}
+    ]{{/if}}{{#if blog.post.date_published}}
+    {{!-- Only use dates that round-trip to the original display format. --}}
+    {{#eq (moment blog.post.date_published "Do MMM YYYY") blog.post.date_published}},
+    "datePublished": "{{moment blog.post.date_published "YYYY-MM-DD"}}"
+    {{else}}{{#eq (moment blog.post.date_published "YYYY-MM-DD") blog.post.date_published}},
+    "datePublished": "{{moment blog.post.date_published "YYYY-MM-DD"}}"
+    {{/eq}}{{/eq}}{{/if}}
+}
+</script>
+{{!-- The meta description is only exposed inside head.meta_tags. --}}
+<script nonce="{{nonce}}">
+    (function () {
+        const description = document.querySelector('meta[name="description"]');
+        if (!description || !description.content.trim()) return;
+
+        const element = document.getElementById('blog-post-schema');
+        const schema = JSON.parse(element.textContent);
+        schema.description = description.content;
+        element.textContent = JSON.stringify(schema).replace(/</g, '\\u003c');
+    })();
+</script>
+{{/if}}
+{{/partial}}
+
 {{#partial "page"}}
 
 {{> components/common/breadcrumbs breadcrumbs=breadcrumbs}}
